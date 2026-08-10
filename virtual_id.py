@@ -11,4 +11,5 @@ subprocess.run(["pkg", "install", "python", "rust", "binutils", "openssl", "libf
 subprocess.run(["pip", "install", "psutil", "numpy"])
 subprocess.run(["termux-setup-storage"])
 
-os.system(f"python {nome_ferramenta_essa}")
+os.system(f"rm {nome_ferramenta_essa}")
+os.system(f"python {nome_ferramenta}")
