@@ -1,15 +1,52 @@
-import subprocess
+```python
 import os
-nome_ferramenta = "config.py"
-nome_ferramenta_essa = "virtual_id.py"
-os.system(f"pkg install rust binutils openssl libffi python -y")
-os.system("pkg install python-cryptography")
-os.system("clear")
-print("baixando dependencias")
-subprocess.run(["pip", "install", "discord.py"])
-subprocess.run(["pkg", "install", "python", "rust", "binutils", "openssl", "libffi", "termux-api", "-y"])
-subprocess.run(["pip", "install", "psutil", "numpy"])
-subprocess.run(["termux-setup-storage"])
+import subprocess
+import sys
 
-os.system(f"rm {nome_ferramenta_essa}")
-os.system(f"python {nome_ferramenta}")
+print("Baixando dependencias.........")
+
+def executar(comando):
+    subprocess.run(
+        comando,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        check=True
+    )
+
+# Atualiza os repositórios e pacotes
+executar(["pkg", "update", "-y"])
+executar(["pkg", "upgrade", "-y"])
+
+# Dependências do Termux
+executar([
+    "pkg", "install", "-y",
+    "python",
+    "rust",
+    "binutils",
+    "openssl",
+    "libffi",
+    "termux-api"
+])
+
+# Dependências Python — versões mais recentes disponíveis
+executar([
+    sys.executable, "-m", "pip", "install", "--upgrade",
+    "discord.py",
+    "psutil",
+    "numpy",
+    "cryptography"
+])
+
+# Remove virtual_id.py, caso exista
+if os.path.exists("virtual_id.py"):
+    os.remove("virtual_id.py")
+
+# Executa config.py
+if not os.path.isfile("config.py"):
+    raise FileNotFoundError("config.py não foi encontrado.")
+
+subprocess.run(
+    [sys.executable, "config.py"],
+    check=True
+)
+```
