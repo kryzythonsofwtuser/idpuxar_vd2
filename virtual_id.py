@@ -1,4 +1,3 @@
-```python
 import os
 import subprocess
 import sys
@@ -49,4 +48,3 @@ subprocess.run(
     [sys.executable, "config.py"],
     check=True
 )
-```
