@@ -1,2 +1,1 @@
-# idpuxar_vd2
-uma ferramenta para puxa dados por id
+FERRAMENTA QUE USA MUITLPLAS COISAS
